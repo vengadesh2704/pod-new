@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Lead": {
+      "title": "Lead",
+      "description": "Information collected from users interested in the POD training.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "The user's first name" },
+        "email": { "type": "string", "format": "email", "description": "The user's email address" },
+        "mobile": { "type": "string", "description": "The user's mobile number" },
+        "country": { "type": "string", "description": "The user's country" },
+        "state": { "type": "string", "description": "The user's state or region" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the lead was submitted" }
+      },
+      "required": ["name", "email", "country", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Users authorized to access the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "description": "Authorized admin email" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "leads": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Collection of submitted leads"
+    },
+    "admins": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Collection of authorized admin UIDs"
+    }
+  }
+}
